@@ -1,0 +1,25 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<h1>My To-Do List</h1>
+
+{% if tasks %}
+<ul>
+    {% for task in tasks %}
+        <li>
+            {% if task.completed %}
+                <s>{{ task.title }}</s>
+            {% else %}
+                {{ task.title }}
+            {% endif %}
+            <br>
+            <small>Priority: {{ task.get_priority_display }} | Due: {{ task.due_date|default:"No date" }}</small>
+            <br>
+            <a href="{% url 'task_edit' task.id %}">✏️ Edit</a>
+            <a href="{% url 'task_delete' task.id %}">🗑 Delete</a>
+        </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No tasks yet. <a href="{% url 'task_add' %}">Create one!</a></p>
+{% endif %}
+{% endblock %}
